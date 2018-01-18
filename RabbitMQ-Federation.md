@@ -15,8 +15,9 @@ Restart the rabbitmq-server to enable this service in interface:
 $ /etc/init.d/rabbitmq-server restart
 ```
 
-## Configure in each node
+## Configure
 
+### Policies
 1. Add a policy to the federation in `Admin > Policies`.
 2. In `Add / update a policy` complete the following fields:
    - Name: `federation`
@@ -24,8 +25,10 @@ $ /etc/init.d/rabbitmq-server restart
    - Apply: `Exchanges and queues`
    - Definition: `federation-upstream-set` = `all`
    - Priority: `0`
-3. To add a Federation Upstreams, access `Admin > Federation Upstreams`.
-4. In `Add a new upstream` complete the following fields:
+
+### Federation Upstreams
+1. Add a federation upstream in `Admin > Federation Upstreams`.
+2. In `Add a new upstream` complete the following fields:
    - Name: `RabbitMQ X`
    - URI: `amqp://user:password@ip_address`
    - Expiry: `1000` ms
