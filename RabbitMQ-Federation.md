@@ -23,4 +23,5 @@ $ /etc/init.d/rabbitmq-server restart
    - Pattern: `^(?!.*amq).*$`
    - Apply: `Exchanges and queues`
    - Definition: `federation-upstream-set` = `all`
+   - Priority: `0`
 
