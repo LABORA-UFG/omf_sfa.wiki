@@ -15,7 +15,7 @@ Restart the rabbitmq-server to enable this service in interface:
 $ /etc/init.d/rabbitmq-server restart
 ```
 
-## Configure
+## Configure and each node
 
 1. Add a policy to the federation in `Admin > Policies`.
 2. In `Add / update a policy` complete the following fields:
