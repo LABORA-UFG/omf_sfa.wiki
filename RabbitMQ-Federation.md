@@ -1,4 +1,4 @@
-## Installing [Federation Plugin](https://www.rabbitmq.com/federation.html)
+## Install [Federation Plugin](https://www.rabbitmq.com/federation.html)
 
 The federation plugin is included in the RabbitMQ distribution. To enable it, use rabbitmq-plugins:
 ```
@@ -15,7 +15,7 @@ Restart the rabbitmq-server to enable this service in interface:
 $ /etc/init.d/rabbitmq-server restart
 ```
 
-## Configuring
+## Configure
 
 1. Add a policy to the federation in `Admin > Policies`.
 2. In `Add / update a policy` complete the following fields:
