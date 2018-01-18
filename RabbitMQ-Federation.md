@@ -24,4 +24,11 @@ $ /etc/init.d/rabbitmq-server restart
    - Apply: `Exchanges and queues`
    - Definition: `federation-upstream-set` = `all`
    - Priority: `0`
+3. To add a Federation Upstreams, access `Admin > Federation Upstreams`.
+4. In `Add a new upstream` complete the following fields:
+   - Name: `RabbitMQ X`
+   - URI: `amqp://user:password@ip_address`
+   - Expiry: `1000` ms
+   - Max hops: `5`
+
 
