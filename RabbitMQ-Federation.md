@@ -60,7 +60,7 @@ communication:
    - Apply to: `Exchanges and queues`
    - Definition: `federation-upstream` = `all`
 
-#### Create a policies that send to upstreams of **central broker**.
+#### Create a policies that send to upstreams of central broker.
 1. Add a policy to the federation in `Admin > Policies`.
 2. In `Add / update a policy` complete the following fields:
    - Name: `ufrj-federation`
@@ -68,7 +68,7 @@ communication:
    - Apply to: `Exchanges and queues`
    - Definition: `federation-upstream` = `central-upstream`
 
-#### Crete a **central broker** federation upstreams.
+#### Crete federation upstreams to central broker.
 1. Add a federation upstream in `Admin > Federation Upstreams`.
 2. In `Add a new upstream` complete the following fields:
    - Name: `central-upstream`
