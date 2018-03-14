@@ -59,7 +59,7 @@ resources:
  -<your_resource>
   federate: true
 ```
-_<**node_domain**>_: e.g., ufg.br, ufrj.br, etc.
+_<**node_domain**>_: e.g., ufg.br, ufrj.br.
 
 #### Create a policies that send federated experiments to all upstreams.
 1. Add a policy to the federation in `Admin > Policies`.
