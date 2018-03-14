@@ -52,6 +52,15 @@ communication:
 
 ### Fibre Node
 
+Edit the file `/etc/omf_rc/config.yml` adding the following parameters:
+```ruby
+domain: <node_domain>
+resources:
+ -<your_resource>
+  federate: true
+```
+_<**node_domain**>_: e.g., ufg.br, ufrj.br, etc.
+
 #### Create a policies that send federated experiments to all upstreams.
 1. Add a policy to the federation in `Admin > Policies`.
 2. In `Add / update a policy` complete the following fields:
@@ -76,13 +85,6 @@ communication:
    - Expiry: `1000` ms
    - Max hops: `1`
 
-```ruby
-communication:
-  federate: true
-  domain: <island_domain>
-```
-/etc/omf_rc/config.yml
 
-<island_domain>: e.g., ufg.br, ufrj.br, etc.
 
 
