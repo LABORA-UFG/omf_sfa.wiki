@@ -126,7 +126,13 @@ To manually insert a VLAN, you have to send a POST to https://<broker-address>:8
 ```
 
 ## Openflow Switches, Interfaces and Links
-You can use the script bin/update_topology.rb to automatically get links from Flowvisor and insert the Openflow Switches, Interfaces and Links in the inventory. Flowvisor does not return the link to nodes, so you have to put this links in the bin/manual_links.txt file, using the following structure.
+### NOC Island
+You can use the script bin/update_topology_noc.rb to automatically get links from Flowvisor and insert the Openflow Switches, Interfaces and Links in the inventory. To run the script use the following command:
+
+`/root/omf_sfa/bin/update_topology_noc.rb -c /root/omf_sfa/bin/conf.yaml`.
+
+### Other Islands
+You can use the script bin/update_topology.rb to automatically get links from Flowvisor and insert the Openflow Switches, Interfaces and Links in the inventory. Flowvisor does not return the link to nodes, so you have to put this links in the bin/manual_links.txt file before running the script, using the following structure.
 
 `<node-urn>::<interface>|urn:publicid:IDN+<island-domain>+openflow_switch+<switch-name>::<port>`
 
@@ -137,5 +143,11 @@ In UFBA, for example, there is a link between port 3 of switch with datapath-id 
 In this line, 
 * Xen Server urn takes place of <node-urn>; 
 * br_exp1 takes place of <interface>;
+* fibre.ufba.br replaces <island-domain>;
 * Switch datapath-id is used to create the switch name, following the pattern fv_of_switch_<datapath-id with underscores instead of : to separte the datapath-id parts>
 * Port 3 replaces <port>
+
+After configure bin/manual_links.txt file, run the update_topology.rb with the following command:
+
+`/root/omf_sfa/bin/update_topology.rb -c /root/omf_sfa/bin/conf.yaml`.
+
