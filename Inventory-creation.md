@@ -11,10 +11,12 @@ After choose the SGBD you have to create the inventory database. To automaticall
 After create the Inventory database, you can insert the resources in it using the Brokers REST API. Next, we will describe the steps you need to follow to insert the resources of a default Fibre Island.
 
 ## Xen Server
+To insert the Xen Server, you have to send a POST request to https://<broker-address>:8001/resources/nodes with a json, in body, describing the characterists of the server. For example, the json bellow is used to insert the UFG Xen Server. The ram parameter is in MB.
+
 ```json
 {
     "name": "omf.ufg.xen",
-    "hostname": "xen-fg",
+    "hostname": "xen-ufg",
     "urn": "urn:publicid:IDN+fibre.ufg.br+node+xen",
     "domain": "fibre.ufg.br",
     "gateway": "fibre.ufg.br",
@@ -52,7 +54,7 @@ After create the Inventory database, you can insert the resources in it using th
       },
       {
         "name": "br_exp1",
-        "role": "experimental",
+        "role": "not_experimental",
         "mac": "5c:f3:fc:3b:71:f4"
       },
       {
@@ -74,14 +76,39 @@ After create the Inventory database, you can insert the resources in it using th
       },
       {
         "name": "br_nf1",
-        "role": "experimental",
+        "role": "not_experimental",
         "mac": "90:e2:ba:54:50:c1"
       },
       {
         "name": "br_nf3",
-        "role": "experimental",
+        "role": "not_experimental",
         "mac": "90:e2:ba:54:50:c0"
       }
     ]
   }
 ```
+
+## Virtual Machine Sliver Type
+To insert the Virtual Machine Sliver Type, you have to send a POST to https://<broker-address>:8001/resources/sliver_type passing a json with the following structure in the body request.
+
+```json
+ {
+  "name": "virtual_machine",
+  "cpu_cores": 1,
+  "ram_in_mb": 1024
+}
+```
+
+## Disk image
+To insert a disk image, you have to send a POST to https://<broker-address>:8001/resources/disk_image passing a json with the following structure in the body request. In "path" parameter, you have to put only the name of the image file.
+
+```json
+ {
+  "name": "Ubuntu 16.04 LTS",
+  "os": "Ubuntu",
+  "version": "16.04 LTS",
+  "path": "ubuntu-16.04LTS_template.img"
+ }
+```
+
+## Switches, Interfaces and Links
