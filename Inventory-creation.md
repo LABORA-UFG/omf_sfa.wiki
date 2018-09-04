@@ -111,4 +111,31 @@ To insert a disk image, you have to send a POST to https://<broker-address>:8001
  }
 ```
 
-## Switches, Interfaces and Links
+## VLANs
+You can use the script bin/post_vlans.rb of [omf6-testbed](https://github.com/LABORA-UFG/omf6-testbed) project to automatically insert a list of vlans in Inventory. To insert vlans starting with 100 until 200, you can run:
+ruby post_vlans.rb -d <island-domain> -o POST -v 100:200 -c /root/omf_sfa/bin/conf.yaml.
+
+To manually insert a VLAN, you have to send a POST to https://<broker-address>:8001/resources/vlans passing a json with the following structure in the body request. Please, use the same value in "number", "name" and at the end of "urn".
+
+```json
+ {
+  "urn": "urn:publicid:IDN+fibre.ufg.br+vlan+102",
+  "number":"102",
+  "name":"102"
+ }
+```
+
+## Openflow Switches, Interfaces and Links
+You can use the script bin/update_topology.rb to automatically get links from Flowvisor and insert the Openflow Switches, Interfaces and Links in the inventory. Flowvisor does not return the link to nodes, so you have to put this links in the bin/manual_links.txt file, using the following structure.
+
+`<node-urn>::<interface>|urn:publicid:IDN+<island-domain>+openflow_switch+<switch-name>::<port>`
+
+In UFBA, for example, there is a link between port 3 of switch with datapath-id 00:00:0c:c4:7a:5e:95:65 and the Xen Server br_exp1 interface. To insert this link, you have to put the following line in bin/manual_links.txt file.
+
+`urn:publicid:IDN+fibre.ufba.br+node+xen::br_exp1|urn:publicid:IDN+fibre.ufba.br+openflow_switch+fv_of_switch_00_00_0c_c4_7a_5e_95_65::3`
+
+In this line, 
+* Xen Server urn takes place of <node-urn>; 
+* br_exp1 takes place of <interface>;
+* Switch datapath-id is used to create the switch name, following the pattern fv_of_switch_<datapath-id with underscores instead of : to separte the datapath-id parts>
+* Port 3 replaces <port>
